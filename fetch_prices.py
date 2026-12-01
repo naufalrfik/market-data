@@ -27,14 +27,14 @@ SYMS = {
 UA = {"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
       "Accept":"application/json,text/csv,*/*"}
 
-def get(url, tries=3):
+def get(url, tries=2):
     last = None
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=12) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
-            last = e; time.sleep(1.5*(i+1))
+            last = e; time.sleep(1)
     raise last
 
 def r2(x, n=4): return None if x is None else round(float(x), n)
@@ -44,7 +44,7 @@ def yahoo(sym):
     for host in ("query1","query2"):
         url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1mo&interval=1d&includePrePost=false"
         try:
-            j = json.loads(get(url, tries=2))
+            j = json.loads(get(url, tries=1))
             res = j["chart"]["result"][0]
             break
         except Exception as e:
@@ -72,7 +72,7 @@ def yahoo(sym):
 
 def stooq(sym):
     if sym.startswith("^") or "=" in sym or "." in sym: raise ValueError("stooq hanya untuk ticker US")
-    txt = get(f"https://stooq.com/q/d/l/?s={sym.lower()}.us&i=d", tries=2)
+    txt = get(f"https://stooq.com/q/d/l/?s={sym.lower()}.us&i=d", tries=1)
     rows = list(csv.DictReader(io.StringIO(txt)))
     rows = [r for r in rows if r.get("Close") not in (None, "", "null")]
     if len(rows) < 2: raise ValueError("stooq kosong")
@@ -83,17 +83,26 @@ def stooq(sym):
 
 def main():
     out, errs = {}, []
+    t0 = time.time(); yfail = 0; use_yahoo = True
     for sym, name in SYMS.items():
+        if time.time() - t0 > 240:
+            errs.append(f"{sym}: dilewati (batas waktu 240 dtk)"); continue
         try:
-            d = yahoo(sym)
+            if not use_yahoo: raise RuntimeError("yahoo dilewati setelah gagal beruntun")
+            d = yahoo(sym); yfail = 0
         except Exception as e1:
+            if use_yahoo:
+                yfail += 1
+                if yfail >= 6: use_yahoo = False; print("Yahoo gagal 6x beruntun, pindah ke cadangan", flush=True)
+            print(f"yahoo gagal {sym}: {type(e1).__name__} {str(e1)[:100]}", flush=True)
             try:
                 d = stooq(sym)
             except Exception as e2:
                 errs.append(f"{sym}: yahoo={type(e1).__name__}:{str(e1)[:80]} stooq={type(e2).__name__}:{str(e2)[:60]}")
                 continue
         d["name"] = name; out[sym] = d
-        time.sleep(0.4)
+        print(f"ok {sym} {d['price']} ({d['src']})", flush=True)
+        time.sleep(0.3)
     now = dt.datetime.utcnow()
     doc = dict(fetched_at_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
                fetched_at_wib=(now+dt.timedelta(hours=7)).strftime("%Y-%m-%d %H:%M WIB"),
@@ -102,6 +111,6 @@ def main():
     with open("prices.json","w",encoding="utf-8") as f: json.dump(doc, f, ensure_ascii=False, indent=1)
     print(f"ok={len(out)} failed={len(errs)}")
     for e in errs: print("GAGAL", e)
-    if len(out) == 0: sys.exit(1)
+    # selalu exit 0 agar prices.json (termasuk daftar errors) tetap di-commit
 
 if __name__ == "__main__": main()
