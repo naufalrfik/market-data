@@ -27,10 +27,19 @@ SYMS = {
 UA = {"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
       "Accept":"application/json,text/csv,*/*"}
 
+try:
+    from curl_cffi import requests as cr   # meniru TLS Chrome; Yahoo sering memblokir urllib dari IP datacenter (429)
+except Exception:
+    cr = None
+
 def get(url, tries=2):
     last = None
     for i in range(tries):
         try:
+            if cr is not None:
+                r = cr.get(url, impersonate="chrome", timeout=15, headers={"Accept":"application/json,text/csv,*/*"})
+                if r.status_code != 200: raise RuntimeError(f"HTTP {r.status_code}")
+                return r.text
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=12) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
@@ -82,6 +91,7 @@ def stooq(sym):
                 asof_utc=a["Date"]+"T21:00:00Z", tz="America/New_York", is_close=True, ccy="USD", src="stooq")
 
 def main():
+    print("curl_cffi:", "aktif" if cr is not None else "tidak ada (pakai urllib)", flush=True)
     out, errs = {}, []
     t0 = time.time(); yfail = 0; use_yahoo = True
     for sym, name in SYMS.items():
