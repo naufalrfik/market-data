@@ -1,7 +1,7 @@
 name: Ambil harga pasar
 on:
   schedule:
-    - cron: "0 23 * * 0-4"   # 23:00 UTC Min-Kam = 06:00 WIB Sen-Jum
+    - cron: "37 23 * * 0-4"   # 23:37 UTC Min-Kam = 06:37 WIB Sen-Jum (bukan menit 0, supaya tidak dilewati GitHub)
   workflow_dispatch: {}
 permissions:
   contents: write
