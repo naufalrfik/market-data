@@ -64,17 +64,16 @@ def yahoo(sym):
     pts = [(t, c) for t, c in zip(ts, cl) if c is not None]
     if len(pts) < 2: raise ValueError("data kurang dari 2 hari")
     price = m.get("regularMarketPrice"); rt = m.get("regularMarketTime")
-    # titik terakhir di array bisa = harga berjalan hari ini; samakan dengan meta
-    hist = pts[:]
-    if rt and hist[-1][0] >= rt - 3600*20 and abs(hist[-1][0]-rt) < 3600*20 and price is not None:
-        hist[-1] = (rt, price)
-    last_t, last_c = hist[-1]
-    prev = hist[-2][1]
-    if price is not None and rt: last_t, last_c = rt, price
+    off = m.get("gmtoffset") or 0
+    if price is None or not rt: rt, price = pts[-1]
+    today = (rt + off) // 86400
+    before = [(t, c) for t, c in pts if (t + off) // 86400 < today]   # close sesi-sesi sebelum hari berjalan
+    if not before: raise ValueError("tidak ada close sebelumnya")
+    last_t, last_c = rt, price
+    prev = before[-1][1]
     reg_end = ((m.get("currentTradingPeriod") or {}).get("regular") or {}).get("end")
     is_close = bool(reg_end and last_t >= reg_end - 60)
-    ret5 = None
-    if len(hist) >= 6: ret5 = (last_c / hist[-6][1] - 1) * 100
+    ret5 = (last_c / before[-5][1] - 1) * 100 if len(before) >= 5 else None
     return dict(price=r2(last_c), prev=r2(prev), chg=r2(last_c-prev), pct=r2((last_c/prev-1)*100, 3),
                 ret5_pct=r2(ret5, 3), asof_utc=dt.datetime.utcfromtimestamp(last_t).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 tz=m.get("exchangeTimezoneName"), is_close=is_close, ccy=m.get("currency"), src="yahoo")
