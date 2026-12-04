@@ -1,0 +1,38 @@
+name: probe-radar
+on:
+  push:
+    branches: [probe-radar]
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p probe
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+          p() { n=$1; u=$2; code=$(curl -sS -L -m 25 -A "$UA" -o probe/$n.body -w "%{http_code}" "$u" 2>probe/$n.err || echo ERR); echo "$n $code $(wc -c < probe/$n.body)B" | tee -a probe/summary.txt; }
+          p reddit_json "https://www.reddit.com/r/wallstreetbets/hot.json?limit=5"
+          p reddit_rss "https://www.reddit.com/r/stocks/top/.rss?t=day"
+          p reddit_idstock "https://www.reddit.com/r/Indonesia/search.rss?q=saham+IHSG&restrict_sr=1&sort=new"
+          p stocktwits "https://api.stocktwits.com/api/2/trending/symbols.json"
+          p gdelt "https://api.gdeltproject.org/api/v2/doc/doc?query=%28rumor%20OR%20reportedly%29%20sourcelang%3Aeng&mode=artlist&maxrecords=5&format=json&timespan=24h"
+          p gnews_en "https://news.google.com/rss/search?q=reportedly+OR+%22people+familiar%22+stocks+when:1d&hl=en-US&gl=US&ceid=US:en"
+          p gnews_id "https://news.google.com/rss/search?q=saham+rumor+OR+kabar+OR+isu+when:1d&hl=id&gl=ID&ceid=ID:id"
+          p bluesky "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=%24NVDA&limit=5&sort=latest"
+          p fred_dgs2 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2"
+          p cnbc_rss "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"
+          p kontan_rss "https://www.kontan.co.id/rss"
+          p cnbcid_rss "https://www.cnbcindonesia.com/market/rss"
+          p bi_jisdor "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx"
+          p hn_algolia "https://hn.algolia.com/api/v1/search_by_date?query=stock%20market&tags=story&hitsPerPage=3"
+          date -u > probe/ran_at.txt
+      - name: commit
+        run: |
+          for f in probe/*.body; do head -c 1500 "$f" > "$f.s"; rm "$f"; done
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add probe; git commit -m "hasil probe" || true
+          git push origin HEAD:probe-radar
