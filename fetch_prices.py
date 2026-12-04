@@ -112,8 +112,11 @@ def yahoo(sym):
     if not before: raise ValueError("tidak ada close sebelumnya")
     last_t, last_c = rt, price
     prev = before[-1][1]
-    reg_end = ((m.get("currentTradingPeriod") or {}).get("regular") or {}).get("end")
-    is_close = bool(reg_end and last_t >= reg_end - 60)
+    reg = (m.get("currentTradingPeriod") or {}).get("regular") or {}
+    reg_end, reg_start = reg.get("end"), reg.get("start")
+    # close = trade terakhir di ujung sesi, ATAU trade terakhir terjadi sebelum sesi berjalan dimulai
+    # (Yahoo menggeser currentTradingPeriod ke sesi berikutnya setelah pasar tutup, jadi cek pertama saja salah)
+    is_close = bool(reg_end and (last_t >= reg_end - 60 or (reg_start and last_t < reg_start)))
     ret5 = (last_c / before[-5][1] - 1) * 100 if len(before) >= 5 else None
     return dict(price=r2(last_c), prev=r2(prev), chg=r2(last_c-prev), pct=r2((last_c/prev-1)*100, 3),
                 ret5_pct=r2(ret5, 3), asof_utc=fts(last_t, "%Y-%m-%dT%H:%M:%SZ"),
