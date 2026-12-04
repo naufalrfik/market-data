@@ -1,0 +1,14 @@
+reddit_json 403 190240B
+reddit_rss 404 266B
+reddit_idstock 429 0B
+stocktwits 200 68563B
+gdelt 200 3265B
+gnews_en 200 68607B
+gnews_id 200 82074B
+bluesky 403 2334B
+fred_dgs2 000ERR B
+cnbc_rss 200 20086B
+kontan_rss 200 40569B
+cnbcid_rss 200 115524B
+bi_jisdor 200 644441B
+hn_algolia 200 3005B
