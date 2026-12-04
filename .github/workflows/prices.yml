@@ -1,8 +1,12 @@
 name: Ambil harga pasar
 on:
   schedule:
-    - cron: "37 23 * * 0-4"   # 23:37 UTC Min-Kam = 06:37 WIB Sen-Jum (bukan menit 0, supaya tidak dilewati GitHub)
+    # Sen-Jum WIB. Dipilih setelah Nikkei/Kospi (07:00 WIB) dan ASX (06:00 WIB) buka. Bukan menit 0 agar tidak dilewati GitHub.
+    - cron: "5 0 * * 1-5"    # 00:05 UTC = 07:05 WIB (utama)
+    - cron: "22 0 * * 1-5"   # 00:22 UTC = 07:22 WIB (cadangan; dilewati bila yang utama sudah beres)
   workflow_dispatch: {}
+  push:                      # SEMENTARA, hanya untuk uji di branch ini (dihapus sebelum merge ke main)
+    branches: [improve-pipeline]
 permissions:
   contents: write
 concurrency:
@@ -11,7 +15,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,11 +24,11 @@ jobs:
       - name: Pasang curl_cffi
         run: pip install curl_cffi
       - name: Ambil harga
-        run: python fetch_prices.py
-      - name: Commit prices.json
+        run: python fetch_prices.py ${{ github.event_name == 'schedule' && '--skip-if-fresh 25' || '' }}
+      - name: Commit prices.json dan snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add prices.json
+          git add prices.json history
           git diff --cached --quiet || git commit -m "harga $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
