@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "fetched_at_utc": "2026-12-25T05:32:07Z",
- "fetched_at_wib": "2026-12-25 12:32 WIB",
+ "fetched_at_utc": "2026-12-25T06:28:33Z",
+ "fetched_at_wib": "2026-12-25 13:28 WIB",
  "note": "Harga dari Yahoo Finance (cadangan Stooq). is_close=false berarti harga intraday/berjalan, bukan close. Simbol yang gagal ada di errors; selisih mencurigakan terhadap snapshot kemarin ada di flags.",
  "ok": 91,
  "failed": 0,
@@ -268,12 +268,12 @@
    "pct_snap": 0.0
   },
   "^N225": {
-   "price": 60275.29,
+   "price": 60273.25,
    "prev": 60615.3906,
-   "chg": -340.1006,
-   "pct": -0.561,
-   "ret5_pct": -0.342,
-   "asof_utc": "2026-12-25T05:17:05Z",
+   "chg": -342.1406,
+   "pct": -0.564,
+   "ret5_pct": -0.346,
+   "asof_utc": "2026-12-25T06:13:35Z",
    "session_date": "2026-12-25",
    "prev_date": "2026-12-24",
    "tz": "Asia/Tokyo",
@@ -282,7 +282,7 @@
    "src": "yahoo",
    "name": "Nikkei 225",
    "prev_snap": 60671.82,
-   "pct_snap": -0.654
+   "pct_snap": -0.657
   },
   "^KS11": {
    "price": 5246.43,
@@ -319,12 +319,12 @@
    "pct_snap": 0.0
   },
   "000001.SS": {
-   "price": 3568.787,
+   "price": 3562.546,
    "prev": 3583.7241,
-   "chg": -14.9371,
-   "pct": -0.417,
-   "ret5_pct": -1.408,
-   "asof_utc": "2026-12-25T05:17:10Z",
+   "chg": -21.1781,
+   "pct": -0.591,
+   "ret5_pct": -1.58,
+   "asof_utc": "2026-12-25T06:13:35Z",
    "session_date": "2026-12-25",
    "prev_date": "2026-12-24",
    "tz": "Asia/Shanghai",
@@ -333,7 +333,7 @@
    "src": "yahoo",
    "name": "Shanghai",
    "prev_snap": 3574.991,
-   "pct_snap": -0.174
+   "pct_snap": -0.348
   },
   "^AXJO": {
    "price": 9026.9,
@@ -476,7 +476,7 @@
    "session_date": "2026-12-24",
    "prev_date": "2026-12-23",
    "tz": "America/Chicago",
-   "is_close": false,
+   "is_close": true,
    "ccy": "USD",
    "src": "yahoo",
    "name": "VIX",
@@ -581,12 +581,12 @@
    "pct_snap": 0.0
   },
   "EURUSD=X": {
-   "price": 1.0705,
+   "price": 1.0711,
    "prev": 1.0675,
-   "chg": 0.003,
-   "pct": 0.284,
-   "ret5_pct": -0.239,
-   "asof_utc": "2026-12-25T05:32:08Z",
+   "chg": 0.0036,
+   "pct": 0.341,
+   "ret5_pct": -0.183,
+   "asof_utc": "2026-12-25T06:03:08Z",
    "session_date": "2026-12-25",
    "prev_date": "2026-12-24",
    "tz": "Europe/London",
@@ -595,7 +595,7 @@
    "src": "yahoo",
    "name": "EUR/USD",
    "prev_snap": 1.0691,
-   "pct_snap": 0.131
+   "pct_snap": 0.187
   },
   "BZ=F": {
    "price": 88.22,
@@ -709,12 +709,12 @@
    ]
   },
   "BTC-USD": {
-   "price": 49686.25,
+   "price": 49731.45,
    "prev": 46998.7852,
-   "chg": 2687.4648,
-   "pct": 5.718,
-   "ret5_pct": 5.61,
-   "asof_utc": "2026-12-25T05:32:15Z",
+   "chg": 2732.6648,
+   "pct": 5.814,
+   "ret5_pct": 5.706,
+   "asof_utc": "2026-12-25T06:28:38Z",
    "session_date": "2026-12-25",
    "prev_date": "2026-12-23",
    "tz": "UTC",
@@ -723,7 +723,7 @@
    "src": "yahoo",
    "name": "Bitcoin",
    "prev_snap": 47879.41,
-   "pct_snap": 3.774
+   "pct_snap": 3.868
   },
   "XLK": {
    "price": 167.56,
