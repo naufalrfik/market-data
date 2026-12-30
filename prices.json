@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "fetched_at_utc": "2026-12-30T05:50:53Z",
- "fetched_at_wib": "2026-12-30 12:50 WIB",
+ "fetched_at_utc": "2026-12-30T06:50:44Z",
+ "fetched_at_wib": "2026-12-30 13:50 WIB",
  "note": "Harga dari Yahoo Finance (cadangan Stooq). is_close=false berarti harga intraday/berjalan, bukan close. Simbol yang gagal ada di errors; selisih mencurigakan terhadap snapshot kemarin ada di flags.",
  "ok": 91,
  "failed": 0,
@@ -13,8 +13,8 @@
  },
  "snapshot_prev": "2026-12-29",
  "flags": [
-  "SI=F: pct_vs_snapshot: pct Yahoo 1.269% vs perubahan dari snapshot kemarin -2.73% (batas 2.5pp)",
-  "NG=F: pct_vs_snapshot: pct Yahoo -9.903% vs perubahan dari snapshot kemarin 0.65% (batas 2.5pp)"
+  "SI=F: pct_vs_snapshot: pct Yahoo 1.512% vs perubahan dari snapshot kemarin -2.50% (batas 2.5pp)",
+  "NG=F: pct_vs_snapshot: pct Yahoo -11.753% vs perubahan dari snapshot kemarin -1.41% (batas 2.5pp)"
  ],
  "sectors": {
   "XLK": [
@@ -84,12 +84,12 @@
  },
  "items": {
   "BBCA.JK": {
-   "price": 6000.0,
+   "price": 6050.0,
    "prev": 5975.0,
-   "chg": 25.0,
-   "pct": 0.418,
-   "ret5_pct": 0.418,
-   "asof_utc": "2026-12-30T04:59:54Z",
+   "chg": 75.0,
+   "pct": 1.255,
+   "ret5_pct": 1.255,
+   "asof_utc": "2026-12-30T06:40:42Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Jakarta",
@@ -98,7 +98,7 @@
    "src": "yahoo",
    "name": "BBCA",
    "prev_snap": 5975.0,
-   "pct_snap": 0.418
+   "pct_snap": 1.255
   },
   "BBRI.JK": {
    "price": 3070.0,
@@ -106,7 +106,7 @@
    "chg": 30.0,
    "pct": 0.987,
    "ret5_pct": 2.333,
-   "asof_utc": "2026-12-30T04:59:58Z",
+   "asof_utc": "2026-12-30T06:40:37Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Jakarta",
@@ -123,7 +123,7 @@
    "chg": 40.0,
    "pct": 1.0,
    "ret5_pct": 2.278,
-   "asof_utc": "2026-12-30T04:59:59Z",
+   "asof_utc": "2026-12-30T06:40:42Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Jakarta",
@@ -135,12 +135,12 @@
    "pct_snap": 1.253
   },
   "ANTM.JK": {
-   "price": 2450.0,
+   "price": 2460.0,
    "prev": 2470.0,
-   "chg": -20.0,
-   "pct": -0.81,
-   "ret5_pct": -3.922,
-   "asof_utc": "2026-12-30T04:59:57Z",
+   "chg": -10.0,
+   "pct": -0.405,
+   "ret5_pct": -3.529,
+   "asof_utc": "2026-12-30T06:40:15Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Jakarta",
@@ -149,7 +149,7 @@
    "src": "yahoo",
    "name": "ANTM",
    "prev_snap": 2460.0,
-   "pct_snap": -0.407
+   "pct_snap": 0.0
   },
   "VTI": {
    "price": 362.76,
@@ -250,12 +250,12 @@
    "prev_snap": 738.58
   },
   "^JKSE": {
-   "price": 5147.218,
+   "price": 5153.149,
    "prev": 5120.603,
-   "chg": 26.615,
-   "pct": 0.52,
-   "ret5_pct": -0.859,
-   "asof_utc": "2026-12-30T04:59:59Z",
+   "chg": 32.546,
+   "pct": 0.636,
+   "ret5_pct": -0.745,
+   "asof_utc": "2026-12-30T06:40:46Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Jakarta",
@@ -264,47 +264,47 @@
    "src": "yahoo",
    "name": "IHSG",
    "prev_snap": 5117.402,
-   "pct_snap": 0.583
+   "pct_snap": 0.699
   },
   "^N225": {
-   "price": 61026.4,
+   "price": 61060.46,
    "prev": 60755.8086,
-   "chg": 270.5914,
-   "pct": 0.445,
-   "ret5_pct": 1.378,
-   "asof_utc": "2026-12-30T05:35:50Z",
+   "chg": 304.6514,
+   "pct": 0.501,
+   "ret5_pct": 1.435,
+   "asof_utc": "2026-12-30T06:30:01Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Tokyo",
-   "is_close": false,
+   "is_close": true,
    "ccy": "JPY",
    "src": "yahoo",
    "name": "Nikkei 225",
    "prev_snap": 60755.81
   },
   "^KS11": {
-   "price": 5174.61,
+   "price": 5177.8,
    "prev": 5238.4399,
-   "chg": -63.8299,
-   "pct": -1.218,
-   "ret5_pct": 0.023,
-   "asof_utc": "2026-12-30T05:30:50Z",
+   "chg": -60.6399,
+   "pct": -1.158,
+   "ret5_pct": 0.085,
+   "asof_utc": "2026-12-30T06:30:40Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Seoul",
-   "is_close": false,
+   "is_close": true,
    "ccy": "KRW",
    "src": "yahoo",
    "name": "Kospi",
    "prev_snap": 5238.44
   },
   "^HSI": {
-   "price": 22761.4,
+   "price": 22704.92,
    "prev": 22496.0898,
-   "chg": 265.3102,
-   "pct": 1.179,
-   "ret5_pct": 2.387,
-   "asof_utc": "2026-12-30T05:35:54Z",
+   "chg": 208.8302,
+   "pct": 0.928,
+   "ret5_pct": 2.133,
+   "asof_utc": "2026-12-30T06:35:46Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Hong_Kong",
@@ -313,15 +313,15 @@
    "src": "yahoo",
    "name": "Hang Seng",
    "prev_snap": 22548.27,
-   "pct_snap": 0.945
+   "pct_snap": 0.695
   },
   "000001.SS": {
-   "price": 3590.253,
+   "price": 3586.715,
    "prev": 3562.502,
-   "chg": 27.751,
-   "pct": 0.779,
-   "ret5_pct": 0.325,
-   "asof_utc": "2026-12-30T05:35:50Z",
+   "chg": 24.213,
+   "pct": 0.68,
+   "ret5_pct": 0.226,
+   "asof_utc": "2026-12-30T06:35:45Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Shanghai",
@@ -337,7 +337,7 @@
    "chg": -2.2,
    "pct": -0.024,
    "ret5_pct": 2.259,
-   "asof_utc": "2026-12-30T05:25:15Z",
+   "asof_utc": "2026-12-30T06:18:14Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Australia/Sydney",
@@ -348,12 +348,12 @@
    "prev_snap": 9078.0
   },
   "^STI": {
-   "price": 4874.55,
+   "price": 4876.32,
    "prev": 4889.5298,
-   "chg": -14.9798,
-   "pct": -0.306,
-   "ret5_pct": 1.892,
-   "asof_utc": "2026-12-30T05:35:57Z",
+   "chg": -13.2098,
+   "pct": -0.27,
+   "ret5_pct": 1.929,
+   "asof_utc": "2026-12-30T06:35:48Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Singapore",
@@ -362,15 +362,15 @@
    "src": "yahoo",
    "name": "STI",
    "prev_snap": 4885.09,
-   "pct_snap": -0.216
+   "pct_snap": -0.18
   },
   "^TWII": {
-   "price": 39082.23,
+   "price": 39075.91,
    "prev": 38774.4414,
-   "chg": 307.7886,
-   "pct": 0.794,
-   "ret5_pct": 1.073,
-   "asof_utc": "2026-12-30T05:30:00Z",
+   "chg": 301.4686,
+   "pct": 0.777,
+   "ret5_pct": 1.056,
+   "asof_utc": "2026-12-30T05:33:15Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Asia/Taipei",
@@ -541,12 +541,12 @@
    "prev_snap": 5.438
   },
   "DX-Y.NYB": {
-   "price": 106.765,
+   "price": 106.781,
    "prev": 106.81,
-   "chg": -0.045,
-   "pct": -0.042,
-   "ret5_pct": 0.617,
-   "asof_utc": "2026-12-30T05:40:59Z",
+   "chg": -0.029,
+   "pct": -0.027,
+   "ret5_pct": 0.632,
+   "asof_utc": "2026-12-30T06:40:51Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -555,7 +555,7 @@
    "src": "yahoo",
    "name": "DXY",
    "prev_snap": 106.427,
-   "pct_snap": 0.318
+   "pct_snap": 0.333
   },
   "USDIDR=X": {
    "price": 18490.0,
@@ -563,7 +563,7 @@
    "chg": 29.0996,
    "pct": 0.158,
    "ret5_pct": 0.604,
-   "asof_utc": "2026-12-30T05:31:29Z",
+   "asof_utc": "2026-12-30T06:33:18Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Europe/London",
@@ -575,12 +575,12 @@
    "pct_snap": 0.038
   },
   "EURUSD=X": {
-   "price": 1.0629,
+   "price": 1.0626,
    "prev": 1.0676,
-   "chg": -0.0047,
-   "pct": -0.438,
-   "ret5_pct": -0.725,
-   "asof_utc": "2026-12-30T05:50:44Z",
+   "chg": -0.005,
+   "pct": -0.466,
+   "ret5_pct": -0.753,
+   "asof_utc": "2026-12-30T06:50:46Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "Europe/London",
@@ -589,15 +589,15 @@
    "src": "yahoo",
    "name": "EUR/USD",
    "prev_snap": 1.0668,
-   "pct_snap": -0.366
+   "pct_snap": -0.394
   },
   "BZ=F": {
-   "price": 86.26,
+   "price": 86.03,
    "prev": 89.37,
-   "chg": -3.11,
-   "pct": -3.48,
-   "ret5_pct": -8.136,
-   "asof_utc": "2026-12-30T05:37:24Z",
+   "chg": -3.34,
+   "pct": -3.737,
+   "ret5_pct": -8.381,
+   "asof_utc": "2026-12-30T06:40:46Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -606,15 +606,15 @@
    "src": "yahoo",
    "name": "Brent",
    "prev_snap": 88.83,
-   "pct_snap": -2.893
+   "pct_snap": -3.152
   },
   "CL=F": {
-   "price": 78.25,
+   "price": 77.98,
    "prev": 78.93,
-   "chg": -0.68,
-   "pct": -0.862,
-   "ret5_pct": -7.221,
-   "asof_utc": "2026-12-30T05:40:57Z",
+   "chg": -0.95,
+   "pct": -1.204,
+   "ret5_pct": -7.541,
+   "asof_utc": "2026-12-30T06:40:46Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -623,15 +623,15 @@
    "src": "yahoo",
    "name": "WTI",
    "prev_snap": 80.86,
-   "pct_snap": -3.228
+   "pct_snap": -3.562
   },
   "GC=F": {
-   "price": 3576.9,
+   "price": 3577.6,
    "prev": 3564.2,
-   "chg": 12.7,
-   "pct": 0.356,
-   "ret5_pct": -0.843,
-   "asof_utc": "2026-12-30T05:40:57Z",
+   "chg": 13.4,
+   "pct": 0.376,
+   "ret5_pct": -0.823,
+   "asof_utc": "2026-12-30T06:40:37Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -640,15 +640,15 @@
    "src": "yahoo",
    "name": "Emas",
    "prev_snap": 3632.1,
-   "pct_snap": -1.52
+   "pct_snap": -1.501
   },
   "SI=F": {
-   "price": 41.655,
+   "price": 41.755,
    "prev": 41.133,
-   "chg": 0.522,
-   "pct": 1.269,
-   "ret5_pct": 1.655,
-   "asof_utc": "2026-12-30T05:40:05Z",
+   "chg": 0.622,
+   "pct": 1.512,
+   "ret5_pct": 1.899,
+   "asof_utc": "2026-12-30T06:40:48Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -657,18 +657,18 @@
    "src": "yahoo",
    "name": "Perak",
    "prev_snap": 42.825,
-   "pct_snap": -2.732,
+   "pct_snap": -2.499,
    "flags": [
-    "pct_vs_snapshot: pct Yahoo 1.269% vs perubahan dari snapshot kemarin -2.73% (batas 2.5pp)"
+    "pct_vs_snapshot: pct Yahoo 1.512% vs perubahan dari snapshot kemarin -2.50% (batas 2.5pp)"
    ]
   },
   "HG=F": {
-   "price": 5.478,
+   "price": 5.49,
    "prev": 5.378,
-   "chg": 0.1,
-   "pct": 1.859,
-   "ret5_pct": 1.661,
-   "asof_utc": "2026-12-30T05:41:01Z",
+   "chg": 0.112,
+   "pct": 2.083,
+   "ret5_pct": 1.884,
+   "asof_utc": "2026-12-30T06:40:49Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -677,15 +677,15 @@
    "src": "yahoo",
    "name": "Tembaga",
    "prev_snap": 5.497,
-   "pct_snap": -0.346
+   "pct_snap": -0.127
   },
   "NG=F": {
-   "price": 2.775,
+   "price": 2.718,
    "prev": 3.08,
-   "chg": -0.305,
-   "pct": -9.903,
-   "ret5_pct": -22.464,
-   "asof_utc": "2026-12-30T05:41:01Z",
+   "chg": -0.362,
+   "pct": -11.753,
+   "ret5_pct": -24.057,
+   "asof_utc": "2026-12-30T06:40:54Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -694,18 +694,18 @@
    "src": "yahoo",
    "name": "Gas alam",
    "prev_snap": 2.757,
-   "pct_snap": 0.653,
+   "pct_snap": -1.415,
    "flags": [
-    "pct_vs_snapshot: pct Yahoo -9.903% vs perubahan dari snapshot kemarin 0.65% (batas 2.5pp)"
+    "pct_vs_snapshot: pct Yahoo -11.753% vs perubahan dari snapshot kemarin -1.41% (batas 2.5pp)"
    ]
   },
   "BTC-USD": {
-   "price": 48540.5,
+   "price": 48621.58,
    "prev": 48965.0312,
-   "chg": -424.5312,
-   "pct": -0.867,
-   "ret5_pct": -1.315,
-   "asof_utc": "2026-12-30T05:51:02Z",
+   "chg": -343.4512,
+   "pct": -0.701,
+   "ret5_pct": -1.151,
+   "asof_utc": "2026-12-30T06:50:54Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-28",
    "tz": "UTC",
@@ -714,7 +714,7 @@
    "src": "yahoo",
    "name": "Bitcoin",
    "prev_snap": 48847.93,
-   "pct_snap": -0.629
+   "pct_snap": -0.463
   },
   "XLK": {
    "price": 166.3,
@@ -893,12 +893,12 @@
    "prev_snap": 49.87
   },
   "ES=F": {
-   "price": 7466.5,
+   "price": 7466.75,
    "prev": 7455.0,
-   "chg": 11.5,
-   "pct": 0.154,
-   "ret5_pct": 1.124,
-   "asof_utc": "2026-12-30T05:41:00Z",
+   "chg": 11.75,
+   "pct": 0.158,
+   "ret5_pct": 1.128,
+   "asof_utc": "2026-12-30T06:40:48Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -907,15 +907,15 @@
    "src": "yahoo",
    "name": "S&P 500 futures",
    "prev_snap": 7485.25,
-   "pct_snap": -0.25
+   "pct_snap": -0.247
   },
   "NQ=F": {
-   "price": 28128.5,
+   "price": 28136.5,
    "prev": 28020.75,
-   "chg": 107.75,
-   "pct": 0.385,
-   "ret5_pct": 1.129,
-   "asof_utc": "2026-12-30T05:41:06Z",
+   "chg": 115.75,
+   "pct": 0.413,
+   "ret5_pct": 1.158,
+   "asof_utc": "2026-12-30T06:41:01Z",
    "session_date": "2026-12-30",
    "prev_date": "2026-12-29",
    "tz": "America/New_York",
@@ -924,7 +924,7 @@
    "src": "yahoo",
    "name": "Nasdaq futures",
    "prev_snap": 28240.75,
-   "pct_snap": -0.397
+   "pct_snap": -0.369
   },
   "MSFT": {
    "price": 461.84,
