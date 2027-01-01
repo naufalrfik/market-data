@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "fetched_at_utc": "2027-01-01T06:17:02Z",
- "fetched_at_wib": "2027-01-01 13:17 WIB",
+ "fetched_at_utc": "2027-01-01T07:16:07Z",
+ "fetched_at_wib": "2027-01-01 14:16 WIB",
  "note": "Harga dari Yahoo Finance (cadangan Stooq). is_close=false berarti harga intraday/berjalan, bukan close. Simbol yang gagal ada di errors; selisih mencurigakan terhadap snapshot kemarin ada di flags.",
  "ok": 91,
  "failed": 0,
@@ -15,7 +15,8 @@
  "flags": [
   "CL=F: pct_vs_snapshot: pct Yahoo 5.605% vs perubahan dari snapshot kemarin 1.57% (batas 2.5pp)",
   "SI=F: pct_vs_snapshot: pct Yahoo 5.626% vs perubahan dari snapshot kemarin 0.90% (batas 2.5pp)",
-  "HG=F: pct_vs_snapshot: pct Yahoo 10.925% vs perubahan dari snapshot kemarin -4.55% (batas 2.5pp)"
+  "HG=F: pct_vs_snapshot: pct Yahoo 10.925% vs perubahan dari snapshot kemarin -4.55% (batas 2.5pp)",
+  "BTC-USD: pct_vs_snapshot: pct Yahoo -0.049% vs perubahan dari snapshot kemarin -3.30% (batas 2.5pp)"
  ],
  "sectors": {
   "XLK": [
@@ -569,7 +570,7 @@
    "chg": -60.0,
    "pct": -0.325,
    "ret5_pct": -0.168,
-   "asof_utc": "2027-01-01T06:16:57Z",
+   "asof_utc": "2027-01-01T06:57:51Z",
    "session_date": "2027-01-01",
    "prev_date": "2026-12-31",
    "tz": "Europe/London",
@@ -709,21 +710,24 @@
    "pct_snap": -1.963
   },
   "BTC-USD": {
-   "price": 49125.51,
-   "prev": 49938.2031,
-   "chg": -812.6931,
-   "pct": -1.627,
-   "ret5_pct": -0.349,
-   "asof_utc": "2027-01-01T06:17:12Z",
+   "price": 49299.03,
+   "prev": 49323.1875,
+   "chg": -24.1575,
+   "pct": -0.049,
+   "ret5_pct": 0.126,
+   "asof_utc": "2027-01-01T07:16:16Z",
    "session_date": "2027-01-01",
-   "prev_date": "2026-12-30",
+   "prev_date": "2026-12-31",
    "tz": "UTC",
    "is_close": false,
    "ccy": "USD",
    "src": "yahoo",
    "name": "Bitcoin",
    "prev_snap": 50982.88,
-   "pct_snap": -3.643
+   "pct_snap": -3.303,
+   "flags": [
+    "pct_vs_snapshot: pct Yahoo -0.049% vs perubahan dari snapshot kemarin -3.30% (batas 2.5pp)"
+   ]
   },
   "XLK": {
    "price": 162.99,
